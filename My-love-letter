@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A romantic website for my girlfriend">
+    <meta property="og:title" content="A Special Message for You">
+    <meta property="og:description" content="You mean everything to me 💕">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/ffb6c1/ffffff?text=Romantic+Website"> <!-- Replace with actual image URL for previews -->
+    <meta property="og:url" content="https://yourwebsite.com"> <!-- Replace with your URL -->
+    <title>Forever With You 💕</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Dancing Script', cursive; /* Handwritten-style font */
+            background: linear-gradient(135deg, #ffb6c1, #e6e6fa, #ffd700); /* Soft pink, lavender, warm golden */
+            color: #333;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 24px;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 16px;
+            animation: sparkle 4s linear infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Hero Section */
+        #hero {
+            background: url('https://via.placeholder.com/1920x1080/e6e6fa/ffb6c1?text=Romantic+Background') no-repeat center center/cover; /* Replace with actual image URL */
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .typed-text {
+            font-size: 1.5rem;
+            border-right: 2px solid white;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: white; }
+        }
+        #music-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.8);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* Love Letter Section */
+        #love-letter {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .letter-line {
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+        .letter-line:nth-child(1) { animation-delay: 1s; }
+        .letter-line:nth-child(2) { animation-delay: 3s; }
+        .letter-line:nth-child(3) { animation-delay: 5s; }
+        .letter-line:nth-child(4) { animation-delay: 7s; }
+        .letter-line:nth-child(5) { animation-delay: 9s; }
+        .letter-line:nth-child(6) { animation-delay: 11s; }
+        .letter-line:nth-child(7) { animation-delay: 13s; }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Memory Section */
+        #memories {
+            background: rgba(255,255,255,0.8);
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .polaroid {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+        }
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        .polaroid img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+        }
+        .polaroid p {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Surprise Section */
+        #surprise {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        #love-button {
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255,105,180,0.5);
+            transition: box-shadow 0.3s;
+        }
+        #love-button:hover {
+            box-shadow: 0 0 30px rgba(255,105,180,0.8);
+        }
+        #surprise-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        .hearts-burst {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+        .burst-heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 30px;
+            animation: burst 1s forwards;
+        }
+        @keyframes burst {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Final Section */
+        #final {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        #countdown {
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.1);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2rem; }
+            .typed-text { font-size: 1.2rem; }
+            .polaroid img { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts and Sparkles -->
+    <div class="floating-hearts" id="floating-elements"></div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <button id="music-toggle">🔊</button>
+        <audio id="bg-music" loop>
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav"> <!-- Replace with actual romantic music URL -->
+            Your browser does not support the audio element.
+        </audio>
+        <h1>Hey ❤️</h1>
+        <div class="typed-text" id="typed-text"></div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="love-letter">
+        <div class="letter-line">From the day you came into my life,</div>
+        <div class="letter-line">everything became brighter.</div>
+        <div class="letter-line">Your smile is my peace,</div>
+        <div class="letter-line">your voice is my favorite sound,</div>
+        <div class="letter-line">and your presence is my home.</div>
+        <div class="letter-line">I may not be perfect,</div>
+        <div class="letter-line">but my love for you is pure and endless ❤️</div>
+    </section>
+
+    <!-- Memory Section -->
+    <section id="memories">
+        <div class="polaroid">
+            <img src="https://via.placeholder.com/200x200/ffb6c1/ffffff?text=Our+First+Smile" alt="Our first smile"> <!-- Replace with actual image URL -->
+            <p>Our first smile</p>
+        </div>
+        <div class="polaroid">
+            <img src="https://via.placeholder.com/200x200/e6e6fa/ffffff?text=My+Favorite+Moment" alt="My favorite moment"> <!-- Replace with actual image URL -->
+            <p>My favorite moment</p>
+        </div>
+        <div class="polaroid">
+            <img src="https://via.placeholder.com/200x200/ffd700/ffffff?text=Forever+With+You" alt="Forever with you"> <!-- Replace with actual image URL -->
+            <p>Forever with you</p>
+        </div>
+    </section>
+
+    <!-- Surprise Section -->
+    <section id="surprise">
+        <button id="love-button">Click if you love me 💖</button>
+        <div id="surprise-message">
+            I promise to stand by you,<br>
+            in every smile and every storm.<br>
+            I love you more than words can explain ❤️
+        </div>
+        <div class="hearts-burst" id="hearts-burst"></div>
+    </section>
+
+    <!-- Final Section -->
+    <section id="final">
+        <div class="letter-line">You are not just my girlfriend,</div>
+        <div class="letter-line">you are my forever ✨</div>
+        <div id="countdown">Time since I fell in love with you 💕: <span id="time-elapsed"></span></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with infinite love by [Your Name] 💌</p> <!-- Replace [Your Name] with actual name -->
+    </footer>
+
+    <script>
+        // Typing Animation for Hero
+        const typedText = document.getElementById('typed-text');
+        const messages = [
+            "This website is only for you...",
+            "Because you mean everything to me 💕"
+        ];
+        let messageIndex = 0;
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < messages[messageIndex].length) {
+                typedText.textContent += messages[messageIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            } else {
+                setTimeout(() => {
+                    typedText.textContent = '';
+                    charIndex = 0;
+                    messageIndex = (messageIndex + 1) % messages.length;
+                    typeWriter();
+                }, 2000);
+            }
+        }
+        typeWriter();
+
+        // Music Toggle
+        const musicToggle = document.getElementById('music-toggle');
+        const bgMusic = document.getElementById('bg-music');
+        musicToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.textContent = '🔇';
+            } else {
+                bgMusic.pause();
+                musicToggle.textContent = '🔊';
+            }
+        });
+
+        // Floating Hearts and Sparkles
+        const floatingElements = document.getElementById('floating-elements');
+        function createFloatingElement(type) {
+            const element = document.createElement('div');
+            element.className = type;
+            element.textContent = type === 'heart' ? '❤️' : '✨';
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDelay = Math.random() * 6 + 's';
+            floatingElements.appendChild(element);
+            setTimeout(() => element.remove(), 6000);
+        }
+        setInterval(() => createFloatingElement('heart'), 2000);
+        setInterval(() => createFloatingElement('sparkle'), 3000);
+
+        // Surprise Button
+        const loveButton = document.getElementById('love-button');
+        const surpriseMessage = document.getElementById('surprise-message');
+        const heartsBurst = document.getElementById('hearts-burst');
+        loveButton.addEventListener('click', () => {
+            // Burst animation
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'burst-heart';
+                heart.textContent = '💖';
+                heart.style.left = (Math.random() * 200 - 100) + 'px';
+                heart.style.top = (Math.random() * 200 - 100) + 'px';
+                heartsBurst.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+            heartsBurst.style.display = 'block';
+            setTimeout(() => {
+                heartsBurst.style.display = 'none';
+                surpriseMessage.style.display = 'block';
+            }, 1000);
+        });
+
+        // Countdown Timer
+        const startDate = new Date('2020-01-01T00:00:00'); // Replace with actual date you fell in love
+        const timeElapsed = document.getElementById('time-elapsed');
+        function updateCountdown() {
+            const now = new Date();
+            const diff = now - startDate;
+            const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+            const days = Math.floor((diff % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            timeElapsed.textContent = `${years} years, ${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
